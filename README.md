@@ -2,7 +2,11 @@
 
 A community blocklist updated automatically every six hours by a self-hosted server.
 
-[![Current unique blocks in the AIOStreams blocklist](docs/images/block-count.svg)](manifest.json)
+<p align="center">
+  <a href="manifest.json">
+    <img src="docs/images/block-count.svg" width="512" alt="Current unique blocks in the AIOStreams blocklist">
+  </a>
+</p>
 
 ## Add to AIOStreams
 
