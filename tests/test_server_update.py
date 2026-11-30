@@ -30,6 +30,7 @@ class ServerRunnerTests(unittest.TestCase):
         (seed / 'tests').mkdir()
         (seed / 'docs/images').mkdir(parents=True)
         outputs = ['blocklist-all.ndjson', 'blocklist-all.ndjson.gz', 'manifest.json', 'docs/images/block-count.svg']
+        charts = ['docs/images/block-growth.svg', 'docs/images/source-growth.svg']
         (seed / 'tests' / 'test_fixture.py').write_text(
             "import os, unittest\n"
             "class FixtureTest(unittest.TestCase):\n"
@@ -47,7 +48,12 @@ class ServerRunnerTests(unittest.TestCase):
             "        subprocess.run(['git', *args], cwd=other, check=True, capture_output=True)\n"
             f"for name in {outputs!r}:\n"
             "    pathlib.Path(name).write_text(os.environ.get('RUNNER_TEST_CONTENT', 'original'))\n")
-        for name in outputs:
+        (seed / 'scripts' / 'growth.py').write_text(
+            "import pathlib, sys\n"
+            "assert sys.argv[1] == '--pending-timestamp' and int(sys.argv[2]) > 0\n"
+            f"for name in {charts!r}:\n"
+            "    pathlib.Path(name).write_text(pathlib.Path('manifest.json').read_text())\n")
+        for name in outputs + charts:
             (seed / name).write_text('original')
         self.git('add', '.', cwd=seed)
         self.git('-c', 'commit.gpgsign=false', 'commit', '-m', 'Fixture', cwd=seed)
@@ -85,6 +91,8 @@ class ServerRunnerTests(unittest.TestCase):
         self.assertNotEqual(self.head(), self.initial_commit)
         self.assertEqual(self.git('--git-dir=' + str(self.origin), 'show', 'main:manifest.json'), 'new')
         self.assertEqual(self.git('--git-dir=' + str(self.origin), 'show', 'main:docs/images/block-count.svg'), 'new')
+        for image in ('block-growth.svg', 'source-growth.svg'):
+            self.assertEqual(self.git('--git-dir=' + str(self.origin), 'show', f'main:docs/images/{image}'), 'new')
 
     def test_aggregation_failure_preserves_remote_and_records_stage(self):
         result = self.run_update(RUNNER_TEST_FAIL='1')

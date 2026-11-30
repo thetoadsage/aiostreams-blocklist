@@ -16,7 +16,7 @@ The updater runs on the owner's server as the `devon` user's systemd service. Gi
 
 Each run fetches current `main`, runs the unit tests and aggregation in a fresh worktree, and pushes changed output without force. Unchanged output creates no commit. A concurrent upstream change rejects the push instead of overwriting it; a later retry starts fresh. Code, sources and baseline are fetched on every run; changes to the installed runner or units require reinstalling those files.
 
-The runner publishes the README's split-flap counter in the same commit as the feed. The counter uses the unique entry count in `manifest.json`.
+The runner publishes the README counter and both growth charts in the same commit as the feed. `scripts/growth.py` uses the full first-parent Git history of `manifest.json` and `sources.json` and includes the pending feed count. Keep the server clone's history intact.
 
 The timer runs at **00:23, 06:23, 12:23 and 18:23 UTC**, with one-second timer accuracy and no added random delay. `Persistent=true` catches up once after downtime. Failures are logged and retried after 15 minutes. The user's existing `Linger=yes` setting keeps the service manager running without an interactive login and starts it at boot. This is a user service, not a Docker container.
 

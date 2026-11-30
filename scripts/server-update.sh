@@ -50,8 +50,12 @@ stage="tests"
 python3 -m unittest discover -s tests -v
 stage="aggregate"
 python3 scripts/aggregate.py
+stage="charts"
+commit_timestamp="$(date +%s)"
+python3 scripts/growth.py --pending-timestamp "$commit_timestamp"
 stage="commit"
-git add blocklist-all.ndjson blocklist-all.ndjson.gz manifest.json
+git add blocklist-all.ndjson blocklist-all.ndjson.gz manifest.json \
+    docs/images/block-growth.svg docs/images/source-growth.svg
 if [[ -f docs/images/block-count.svg ]]; then
     git add docs/images/block-count.svg
 fi
@@ -60,7 +64,7 @@ if git diff --cached --quiet; then
     outcome="unchanged"
     echo 'Blocklist unchanged.'
 else
-    git -c user.name='AIOStreams blocklist updater' \
+    GIT_COMMITTER_DATE="@$commit_timestamp +0000" git -c user.name='AIOStreams blocklist updater' \
         -c user.email='33288669+thetoadsage@users.noreply.github.com' \
         commit -m 'Update aggregated blocklist'
     # A non-fast-forward rejection preserves newer remote changes. The service

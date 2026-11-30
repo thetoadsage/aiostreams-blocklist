@@ -93,6 +93,14 @@ Click **Push now** (1). When Status shows **Pushed 1/1 file**, copy the list URL
 
 [Recent updates](https://github.com/thetoadsage/aiostreams-blocklist/commits/main/) · [Current entry count](manifest.json)
 
+## Growth over time
+
+Each step is a commit that changed the published block count or the number of configured sources. Dates are UTC. The original export started with 184,074 unique blocks before community sources were configured.
+
+![Unique blocks per commit since the original export](docs/images/block-growth.svg)
+
+![Configured community sources per commit since the original export](docs/images/source-growth.svg)
+
 ## Backup
 
 [Download the current list](blocklist-all.ndjson.gz) or the [original export](baseline/original.ndjson.gz) to import manually in AIOStreams.
