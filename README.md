@@ -85,7 +85,7 @@ Click **Push now** (1). When Status shows **Pushed 1/1 file**, copy the list URL
 - Always keeps the original entries. Later additions follow the current sources.
 - Keeps the last working list if an update fails.
 
-[Recent updates](https://github.com/thetoadsage/aiostreams-blocklist/commits/main/) · [Current entry count](manifest.json) · [Unavailable sources](disabled-sources.json)
+[Recent updates](https://github.com/thetoadsage/aiostreams-blocklist/commits/main/) · [Current entry count](manifest.json)
 
 ## Backup
 
