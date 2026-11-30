@@ -1,6 +1,8 @@
 # AIOStreams blocklist
 
-A community blocklist with **195,000+ unique blocks**, updated automatically every six hours by a self-hosted server.
+A community blocklist updated automatically every six hours by a self-hosted server.
+
+[![Current unique blocks in the AIOStreams blocklist](docs/images/block-count.svg)](manifest.json)
 
 ## Add to AIOStreams
 

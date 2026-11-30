@@ -180,9 +180,7 @@ def main():
         'manual_snapshot': {'file': SCREENER_SNAPSHOT, 'entries': len(snapshot)},
     }
     # No published files are touched until every source and the result validate.
-    for name, body in files.items():
-        (ROOT / name).write_bytes(body)
-    (ROOT / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    update.write_outputs(ROOT, files, manifest)
     print(f'Published {len(records):,} unique keys from {len(urls)} sources')
 
 

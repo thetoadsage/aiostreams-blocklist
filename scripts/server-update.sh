@@ -52,6 +52,9 @@ stage="aggregate"
 python3 scripts/aggregate.py
 stage="commit"
 git add blocklist-all.ndjson blocklist-all.ndjson.gz manifest.json
+if [[ -f docs/images/block-count.svg ]]; then
+    git add docs/images/block-count.svg
+fi
 
 if git diff --cached --quiet; then
     outcome="unchanged"

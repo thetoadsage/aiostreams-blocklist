@@ -5,9 +5,11 @@ import sys
 import tempfile
 import unittest
 from unittest import mock
+from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import aggregate
+import counter
 import update
 
 KEY = 'wd1:' + 'a' * 32
@@ -95,7 +97,9 @@ class AggregationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'sources.json').write_text(json.dumps(['https://example.com/a', 'https://example.com/b']))
-            for name in ['blocklist-all.ndjson', 'blocklist-all.ndjson.gz', 'manifest.json']:
+            (root / counter.PATH).parent.mkdir(parents=True)
+            names = ['blocklist-all.ndjson', 'blocklist-all.ndjson.gz', 'manifest.json', counter.PATH]
+            for name in names:
                 (root / name).write_bytes(b'original')
             def fetch(url):
                 if url.endswith('/a'):
@@ -104,7 +108,7 @@ class AggregationTests(unittest.TestCase):
             with mock.patch.object(aggregate, 'ROOT', root), mock.patch.object(aggregate, 'fetch', fetch), mock.patch.object(aggregate, 'load_baseline', return_value=[row()]):
                 with self.assertRaisesRegex(RuntimeError, 'Published files unchanged'):
                     aggregate.main()
-            for name in ['blocklist-all.ndjson', 'blocklist-all.ndjson.gz', 'manifest.json']:
+            for name in names:
                 self.assertEqual((root / name).read_bytes(), b'original')
 
     def test_successful_update_validates_and_preserves_native_keys(self):
@@ -125,6 +129,9 @@ class AggregationTests(unittest.TestCase):
             manifest = json.loads((root / 'manifest.json').read_text())
             self.assertEqual(manifest['entries'], 3)
             self.assertEqual(manifest['aggregation']['mode'], 'baseline-plus-mirror')
+            image = ElementTree.parse(root / counter.PATH)
+            self.assertEqual(image.findtext('{*}title'), '3 unique blocks')
+            self.assertEqual([node.text for node in image.findall('.//{*}text[@class="digit"]')], ['3'])
 
 
 class ManualUpdateTests(unittest.TestCase):
@@ -143,6 +150,7 @@ class ManualUpdateTests(unittest.TestCase):
             self.assertEqual(result[KEY], row('dead', ['new.example', 'original.example'], n=4))
             self.assertEqual(gzip.decompress((root / 'blocklist-all.ndjson.gz').read_bytes()), (root / 'blocklist-all.ndjson').read_bytes())
             self.assertEqual(json.loads((root / 'manifest.json').read_text())['aggregation']['mode'], 'baseline-plus-export')
+            self.assertEqual((root / counter.PATH).read_text(), counter.render(len(result)))
 
     def test_missing_or_corrupt_baseline_preserves_published_files(self):
         for corrupt in (False, True):

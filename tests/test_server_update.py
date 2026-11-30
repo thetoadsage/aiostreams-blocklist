@@ -28,6 +28,8 @@ class ServerRunnerTests(unittest.TestCase):
         self.git('config', 'user.email', 'test@example.invalid', cwd=seed)
         (seed / 'scripts').mkdir()
         (seed / 'tests').mkdir()
+        (seed / 'docs/images').mkdir(parents=True)
+        outputs = ['blocklist-all.ndjson', 'blocklist-all.ndjson.gz', 'manifest.json', 'docs/images/block-count.svg']
         (seed / 'tests' / 'test_fixture.py').write_text(
             "import os, unittest\n"
             "class FixtureTest(unittest.TestCase):\n"
@@ -43,9 +45,9 @@ class ServerRunnerTests(unittest.TestCase):
             "    (other / 'concurrent.txt').write_text('preserve me')\n"
             "    for args in [['add', 'concurrent.txt'], ['-c', 'commit.gpgsign=false', 'commit', '-m', 'Concurrent change'], ['push', 'origin', 'main']]:\n"
             "        subprocess.run(['git', *args], cwd=other, check=True, capture_output=True)\n"
-            "for name in ['blocklist-all.ndjson', 'blocklist-all.ndjson.gz', 'manifest.json']:\n"
+            f"for name in {outputs!r}:\n"
             "    pathlib.Path(name).write_text(os.environ.get('RUNNER_TEST_CONTENT', 'original'))\n")
-        for name in ['blocklist-all.ndjson', 'blocklist-all.ndjson.gz', 'manifest.json']:
+        for name in outputs:
             (seed / name).write_text('original')
         self.git('add', '.', cwd=seed)
         self.git('-c', 'commit.gpgsign=false', 'commit', '-m', 'Fixture', cwd=seed)
@@ -82,6 +84,7 @@ class ServerRunnerTests(unittest.TestCase):
         self.assertEqual(self.state()['commit'], self.head())
         self.assertNotEqual(self.head(), self.initial_commit)
         self.assertEqual(self.git('--git-dir=' + str(self.origin), 'show', 'main:manifest.json'), 'new')
+        self.assertEqual(self.git('--git-dir=' + str(self.origin), 'show', 'main:docs/images/block-count.svg'), 'new')
 
     def test_aggregation_failure_preserves_remote_and_records_stage(self):
         result = self.run_update(RUNNER_TEST_FAIL='1')

@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 import tempfile
 
+import counter
+
 ROOT = Path(__file__).resolve().parents[1]
 KEY = re.compile(r"(?:wd1:[0-9a-f]{32}|nh1:[0-9a-f]{40}|btih:(?:[0-9a-f]{40}|[0-9a-f]{64}))")
 
@@ -64,6 +66,16 @@ def prepare(source):
     return files, manifest
 
 
+def write_outputs(root, files, manifest):
+    image = counter.render(manifest['entries'])
+    image_path = root / counter.PATH
+    image_path.parent.mkdir(parents=True, exist_ok=True)
+    for name, body in files.items():
+        (root / name).write_bytes(body)
+    image_path.write_text(image, encoding='utf-8')
+    (root / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('export', type=Path, help='Fresh native NDJSON export (scope All)')
@@ -84,9 +96,7 @@ def main():
                      'sha256': aggregate.BASELINE_SHA256},
     }
     # All validation finishes before replacing any published files.
-    for name, body in files.items():
-        (ROOT / name).write_bytes(body)
-    (ROOT / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    write_outputs(ROOT, files, manifest)
     print(f"Validated and saved {manifest['entries']:,} unique entries")
 
 
