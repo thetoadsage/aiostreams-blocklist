@@ -1,4 +1,4 @@
-{"blocklist":1,"updated":1796050661}
+{"blocklist":1,"updated":1796055189}
 {"k":"nh1:000024101d3f4189a85433500f3e5497db373e37","v":"dead","n":1,"at":1791075443,"bk":["news.easynews.com","news.newsgroup.ninja"]}
 {"k":"nh1:0014c55c1ab9fc80eadef5ec5513c5de8bad5d1b","v":"dead","n":1,"at":1788471881,"bk":["news.us.easynews.com"]}
 {"k":"nh1:00153882c7b3ee1f51bc047883026d993ceaf4b6","v":"dead","n":7,"at":1790877467,"bk":["news-eu.newshosting.com","news.easynews.com","newshosting.tweaknews.eu","nntp.torbox.app"]}
@@ -130375,6 +130375,7 @@
 {"k":"wd1:a4175075d0db6ee9febfaa815f401034","v":"dead","n":1000000000,"at":1780930566,"bk":["news.frugalusenet.com","news.newshosting.com"]}
 {"k":"wd1:a4175311a4610360e35d875502b4f56c","v":"dead","n":1000000000,"at":1781347888,"bk":["news.frugalusenet.com","news.newshosting.com"]}
 {"k":"wd1:a4176cf9ee601f5c89008c5377b7b077","v":"dead","n":1000000000,"at":1781218980,"bk":["news.frugalusenet.com","news.newshosting.com"]}
+{"k":"wd1:a417a0013b5f37ce9bc54006a1afe576","v":"dead","n":1,"at":1796055189,"bk":["abavia","eweka-internet-services","omicron","usenetexpress","uzo-reto"]}
 {"k":"wd1:a417ab561baf2c526aa4567b9378838e","v":"dead","n":1000000000,"at":1781367530,"bk":["news.frugalusenet.com","news.newshosting.com"]}
 {"k":"wd1:a41809dedcc566365d3a876c1c252a17","v":"dead","n":1000000000,"at":1781155495,"bk":["news.newsdemon.com","news.newshosting.com"]}
 {"k":"wd1:a418369cc3d8933fbf79990939964011","v":"dead","n":1000000000,"at":1781327683,"bk":["news.easynews.com","news.newshosting.com","news.usenetexpress.com"]}
@@ -174974,6 +174975,7 @@
 {"k":"wd1:e086b759b5bcda9a74b0a98a48d76a38","v":"dead","n":1000000000,"at":1781113591,"bk":["news.easynews.com","news.newshosting.com","news.usenetexpress.com"]}
 {"k":"wd1:e0870735a01dd48dbd6b4df568bdbf26","v":"dead","n":1000000000,"at":1781264670,"bk":["news.newshosting.com"]}
 {"k":"wd1:e0870f4b12c774ada768e00d1876872d","v":"dead","n":1000000000,"at":1781244026,"bk":["news.newshosting.com"]}
+{"k":"wd1:e08733e03085005431c31eb73e850fc5","v":"dead","n":1,"at":1796055189,"bk":["abavia","eweka-internet-services","omicron","usenetexpress","uzo-reto"]}
 {"k":"wd1:e08776a81b51bf06402d10b77eb11f2f","v":"dead","n":1,"at":1789939940,"bk":["eweka.nl","newsgroupdirect.com","newshosting.com"]}
 {"k":"wd1:e088774997654dd5c17e6f721c7b403c","v":"dead","n":1000000000,"at":1781317583,"bk":["news.easynews.com","news.eweka.nl","news.newshosting.com","reader.easyusenet.nl"]}
 {"k":"wd1:e0889cb8ea0673d5c017b8a95bd74dab","v":"dead","n":1000000000,"at":1781317931,"bk":["news.newshosting.com","newshosting.tweaknews.eu","secure.news.easynews.com"]}
