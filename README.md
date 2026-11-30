@@ -95,7 +95,7 @@ Click **Push now** (1). When Status shows **Pushed 1/1 file**, copy the list URL
 
 ## Growth over time
 
-Each step is a commit that changed the published block count or the number of configured sources. Dates are UTC. The original export started with 184,074 unique blocks before community sources were configured.
+Each dot marks a commit that changed the count. Curves connect those snapshots. Dates are UTC. The original export started with 184,074 unique blocks before community sources were configured.
 
 ![Unique blocks per commit since the original export](docs/images/block-growth.svg)
 

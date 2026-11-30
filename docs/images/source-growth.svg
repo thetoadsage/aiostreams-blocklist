@@ -1,19 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="324" viewBox="0 0 760 324" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-labelledby="title description">
 <title id="title">Active sources over time</title>
 <desc id="description">From 0 on 2026-10-31 to 43 on 2026-11-30. Each dot marks a commit where the count changed.</desc>
-<defs><linearGradient id="area" x2="0%" y2="100%">
-  <stop stop-color="#a9bdff" stop-opacity="0.28"/>
-  <stop offset="1" stop-color="#a9bdff" stop-opacity="0.03"/>
-</linearGradient></defs>
-<rect width="760" height="324" rx="18" fill="#111d23"/>
-<g font-family="ui-monospace, Menlo, Consolas, monospace">
-  <text x="32" y="47" fill="#e8f2f3" font-size="22" font-weight="700">Active sources</text>
-  <text x="724" y="48" text-anchor="end" fill="#a9bdff" font-size="25" font-weight="700">43</text>
-  <g fill="#b3c5cc" font-size="14">
-    <path d="M88 272.00H724" stroke="#273b43"/><text x="76" y="276.00" text-anchor="end">0</text><path d="M88 234.80H724" stroke="#273b43"/><text x="76" y="238.80" text-anchor="end">10</text><path d="M88 197.60H724" stroke="#273b43"/><text x="76" y="201.60" text-anchor="end">20</text><path d="M88 160.40H724" stroke="#273b43"/><text x="76" y="164.40" text-anchor="end">30</text><path d="M88 123.20H724" stroke="#273b43"/><text x="76" y="127.20" text-anchor="end">40</text><path d="M88 86.00H724" stroke="#273b43"/><text x="76" y="90.00" text-anchor="end">50</text><text x="88.00" y="300" text-anchor="middle">Oct 31</text><text x="247.00" y="300" text-anchor="middle">Nov 8</text><text x="406.00" y="300" text-anchor="middle">Nov 15</text><text x="565.00" y="300" text-anchor="middle">Nov 23</text><text x="724.00" y="300" text-anchor="middle">Nov 30</text>
-  </g>
+<style>
+  .paper { fill:#faf8f3; } .ink { fill:#292720; } .muted { fill:#625d52; }
+  .rule { fill:none; stroke:#dfd9cd; } .series { fill:#97452f; } .trend { stroke:#97452f; }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill:#22211e; } .ink { fill:#f3eee3; } .muted { fill:#c6bbab; }
+    .rule { stroke:#49443a; } .series { fill:#ecad94; } .trend { stroke:#ecad94; }
+  }
+</style>
+<rect class="paper" width="760" height="270"/>
+<path class="rule" d="M24 58H736"/>
+<text class="ink" x="24" y="40" font-family="Georgia, Times New Roman, serif" font-size="31">Active sources</text>
+<g font-family="system-ui, Arial, sans-serif" font-variant-numeric="tabular-nums">
+  <text class="muted" x="736" y="40" text-anchor="end" font-size="16">2026</text>
+  <g class="muted" font-size="17"><path class="rule" d="M84 224.00H638"/><text x="72" y="228.00" text-anchor="end">0</text><path class="rule" d="M84 195.40H638"/><text x="72" y="199.40" text-anchor="end">10</text><path class="rule" d="M84 166.80H638"/><text x="72" y="170.80" text-anchor="end">20</text><path class="rule" d="M84 138.20H638"/><text x="72" y="142.20" text-anchor="end">30</text><path class="rule" d="M84 109.60H638"/><text x="72" y="113.60" text-anchor="end">40</text><path class="rule" d="M84 81.00H638"/><text x="72" y="85.00" text-anchor="end">50</text><text x="84.00" y="251" text-anchor="middle">Oct 31</text><text x="222.50" y="251" text-anchor="middle">Nov 8</text><text x="361.00" y="251" text-anchor="middle">Nov 15</text><text x="499.50" y="251" text-anchor="middle">Nov 23</text><text x="638.00" y="251" text-anchor="middle">Nov 30</text></g>
+  <path class="series" d="M84.00 224.00 L84.34 138.20 L84.54 135.34 L84.65 132.48 L85.17 126.76 L85.41 118.18 C97.85 118.18 110.28 121.04 122.72 121.04 C123.33 121.04 123.94 118.18 124.55 118.18 C135.32 118.18 146.10 115.32 156.87 115.32 C169.62 115.32 182.37 112.46 195.12 112.46 C222.49 112.46 249.85 109.60 277.21 109.60 C305.32 109.60 333.43 106.74 361.55 106.74 C436.18 106.74 510.81 103.88 585.44 103.88 C602.96 103.88 620.48 101.02 638.00 101.02 H638 V224 H84.00 Z" opacity="0.09"/>
+  <path class="trend" d="M84.00 224.00 L84.34 138.20 L84.54 135.34 L84.65 132.48 L85.17 126.76 L85.41 118.18 C97.85 118.18 110.28 121.04 122.72 121.04 C123.33 121.04 123.94 118.18 124.55 118.18 C135.32 118.18 146.10 115.32 156.87 115.32 C169.62 115.32 182.37 112.46 195.12 112.46 C222.49 112.46 249.85 109.60 277.21 109.60 C305.32 109.60 333.43 106.74 361.55 106.74 C436.18 106.74 510.81 103.88 585.44 103.88 C602.96 103.88 620.48 101.02 638.00 101.02 H638" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="series"><circle cx="84.00" cy="224.00" r="1.25"><title>2026-10-31 15:20 UTC · 0</title></circle><circle cx="84.34" cy="138.20" r="1.25"><title>2026-10-31 15:47 UTC · 30</title></circle><circle cx="84.54" cy="135.34" r="1.25"><title>2026-10-31 16:02 UTC · 31</title></circle><circle cx="84.65" cy="132.48" r="1.25"><title>2026-10-31 16:11 UTC · 32</title></circle><circle cx="85.17" cy="126.76" r="1.25"><title>2026-10-31 16:51 UTC · 34</title></circle><circle cx="85.41" cy="118.18" r="1.25"><title>2026-10-31 17:10 UTC · 37</title></circle><circle cx="122.72" cy="121.04" r="1.25"><title>2026-11-02 17:40 UTC · 36</title></circle><circle cx="124.55" cy="118.18" r="1.25"><title>2026-11-02 20:02 UTC · 37</title></circle><circle cx="156.87" cy="115.32" r="1.25"><title>2026-11-04 14:03 UTC · 38</title></circle><circle cx="195.12" cy="112.46" r="1.25"><title>2026-11-06 15:46 UTC · 39</title></circle><circle cx="277.21" cy="109.60" r="1.25"><title>2026-11-11 02:28 UTC · 40</title></circle><circle cx="361.55" cy="106.74" r="1.25"><title>2026-11-15 16:05 UTC · 41</title></circle><circle cx="585.44" cy="103.88" r="1.25"><title>2026-11-27 19:06 UTC · 42</title></circle><circle cx="638.00" cy="101.02" r="1.25"><title>2026-11-30 15:24 UTC · 43</title></circle></g>
+  <circle class="paper trend" cx="638" cy="101.02" r="4" stroke-width="2"/>
+  <text class="series" x="651" y="108.02" font-size="20" font-weight="700">43</text>
 </g>
-<path d="M88.00 272.00 H88.39 V160.40 H88.62 V156.68 H88.75 V152.96 H89.35 V145.52 H89.62 V134.36 H132.45 V138.08 H134.55 V134.36 H171.66 V130.64 H215.57 V126.92 H309.81 V123.20 H406.63 V119.48 H663.66 V115.76 H724.00 V112.04 H724 V272 H88.00 Z" fill="url(#area)"/>
-<path d="M88.00 272.00 H88.39 V160.40 H88.62 V156.68 H88.75 V152.96 H89.35 V145.52 H89.62 V134.36 H132.45 V138.08 H134.55 V134.36 H171.66 V130.64 H215.57 V126.92 H309.81 V123.20 H406.63 V119.48 H663.66 V115.76 H724.00 V112.04 H724" fill="none" stroke="#a9bdff" stroke-width="2.5" stroke-linejoin="round"/>
-<g fill="#a9bdff"><circle cx="88.00" cy="272.00" r="2.5"><title>2026-10-31 15:20 UTC · 0</title></circle><circle cx="88.39" cy="160.40" r="2.5"><title>2026-10-31 15:47 UTC · 30</title></circle><circle cx="88.62" cy="156.68" r="2.5"><title>2026-10-31 16:02 UTC · 31</title></circle><circle cx="88.75" cy="152.96" r="2.5"><title>2026-10-31 16:11 UTC · 32</title></circle><circle cx="89.35" cy="145.52" r="2.5"><title>2026-10-31 16:51 UTC · 34</title></circle><circle cx="89.62" cy="134.36" r="2.5"><title>2026-10-31 17:10 UTC · 37</title></circle><circle cx="132.45" cy="138.08" r="2.5"><title>2026-11-02 17:40 UTC · 36</title></circle><circle cx="134.55" cy="134.36" r="2.5"><title>2026-11-02 20:02 UTC · 37</title></circle><circle cx="171.66" cy="130.64" r="2.5"><title>2026-11-04 14:03 UTC · 38</title></circle><circle cx="215.57" cy="126.92" r="2.5"><title>2026-11-06 15:46 UTC · 39</title></circle><circle cx="309.81" cy="123.20" r="2.5"><title>2026-11-11 02:28 UTC · 40</title></circle><circle cx="406.63" cy="119.48" r="2.5"><title>2026-11-15 16:05 UTC · 41</title></circle><circle cx="663.66" cy="115.76" r="2.5"><title>2026-11-27 19:06 UTC · 42</title></circle><circle cx="724.00" cy="112.04" r="2.5"><title>2026-11-30 15:24 UTC · 43</title></circle></g>
 </svg>
