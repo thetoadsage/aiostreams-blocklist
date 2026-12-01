@@ -1,27 +1,27 @@
 {
   "format": "AIOStreams native NDJSON v1",
   "scope": "all",
-  "header_updated": 1796141917,
-  "entries": 199400,
+  "header_updated": 1796156604,
+  "entries": 199408,
   "key_types": {
-    "nh1": 8801,
-    "wd1": 190599
+    "nh1": 8805,
+    "wd1": 190603
   },
   "verdicts": {
-    "dead": 199400
+    "dead": 199408
   },
   "files": {
     "blocklist-all.ndjson": {
-      "bytes": 32310050,
-      "sha256": "b5d7ccb603050f0adf6f01adaf75f3956ce6c2f49af91030dc39d3eecd242700"
+      "bytes": 32311556,
+      "sha256": "35f2cdd36b42d4e56da51f259a511c5d876628fd11ebd8f4f50d11b25144280a"
     },
     "blocklist-all.ndjson.gz": {
-      "bytes": 5439211,
-      "sha256": "2f4b68805cfcdb277325602c3039530bf926346c0616b0fbca0a424eb9649d93"
+      "bytes": 5439489,
+      "sha256": "968f0715083e9d7f47b913e9440eef28611f3d0248ab34a579fb6fc67811d09e"
     }
   },
   "aggregation": {
-    "mode": "baseline-plus-mirror",
+    "mode": "cumulative-sources",
     "source_count": 46,
     "sources": [
       "https://raw.githubusercontent.com/Crypt1c1337/nzbdwarden/main/warden/warden.ndjson.gz",
