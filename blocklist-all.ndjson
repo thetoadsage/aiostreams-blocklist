@@ -1,4 +1,4 @@
-{"blocklist":1,"updated":1796091896}
+{"blocklist":1,"updated":1796097638}
 {"k":"nh1:000024101d3f4189a85433500f3e5497db373e37","v":"dead","n":1,"at":1791075443,"bk":["news.easynews.com","news.newsgroup.ninja"]}
 {"k":"nh1:000713c104a8e174bcb06def8e2e082f75b55c61","v":"dead","n":1,"at":1796024717}
 {"k":"nh1:0014c55c1ab9fc80eadef5ec5513c5de8bad5d1b","v":"dead","n":1,"at":1788471881,"bk":["news.us.easynews.com"]}
@@ -159340,7 +159340,7 @@
 {"k":"wd1:c9eec996c39a68678d2c69ed35238af2","v":"dead","n":945165211,"at":1781444296,"bk":["news.newsgroupdirect.com","news.newshosting.com"]}
 {"k":"wd1:c9eeedadb26951676dc90c57478cfba6","v":"dead","n":945161028,"at":1781468367,"bk":["news.newshosting.com","newshosting.tweaknews.eu","secure.news.easynews.com"]}
 {"k":"wd1:c9ef041b538392c1319b2c22ab12e20b","v":"dead","n":1,"at":1789939940,"bk":["eweka.nl","newsgroupdirect.com","newshosting.com"]}
-{"k":"wd1:c9ef3697062463dc7b9180879e7c8559","v":"dead","n":4,"at":1795933609,"bk":["news.easynews.com","news.newshosting.com","newshosting.tweaknews.eu"]}
+{"k":"wd1:c9ef3697062463dc7b9180879e7c8559","v":"dead","n":6,"at":1796097638,"bk":["netnews","news.easynews.com","news.newshosting.com","newshosting.tweaknews.eu","omicron","usenetexpress"]}
 {"k":"wd1:c9ef4da8ca7722af34b43e81f0632b48","v":"dead","n":1000000000,"at":1781214286,"bk":["news.newshosting.com","newshosting.tweaknews.eu","secure.news.easynews.com"]}
 {"k":"wd1:c9efb445e1b88895cc2fd4e44c833747","v":"dead","n":1,"at":1789398567,"bk":["news.newsdemon.com","news.newshosting.com"]}
 {"k":"wd1:c9f0493b5bac430be887178935327701","v":"dead","n":945165211,"at":1781464910,"bk":["news.frugalusenet.com","news.newshosting.com"]}
@@ -194985,6 +194985,7 @@
 {"k":"wd1:fa435311713e5c2932b8318fa16ef449","v":"dead","n":1000000000,"at":1781347818,"bk":["news.frugalusenet.com","news.newshosting.com"]}
 {"k":"wd1:fa4358a16d040b4ce3d1f82bf1a392bb","v":"dead","n":1000000000,"at":1781126960,"bk":["news.newshosting.com","newshosting.tweaknews.eu","secure.news.easynews.com"]}
 {"k":"wd1:fa437e1d2ccb14e669d37904963921ba","v":"dead","n":1000000000,"at":1781218725,"bk":["news.easynews.com","news.frugalusenet.com","news.newshosting.com"]}
+{"k":"wd1:fa43b0db84730c2f18d148319de318cc","v":"dead","n":2,"at":1796097635,"bk":["netnews","omicron","usenetexpress"]}
 {"k":"wd1:fa43e7b11a4de5f111e6b7db6250c64b","v":"dead","n":1000000000,"at":1780970485,"bk":["news.easynews.com","news.eweka.nl","news.newshosting.com","reader.easyusenet.nl"]}
 {"k":"wd1:fa4428af8694997c337a20885c63b149","v":"dead","n":1,"at":1789939940,"bk":["eweka.nl","newsgroupdirect.com","newshosting.com"]}
 {"k":"wd1:fa44487f41f008bf9ef905d110bc170d","v":"dead","n":1000000000,"at":1781319439,"bk":["news.easynews.com","news.frugalusenet.com","news.newshosting.com"]}
