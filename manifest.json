@@ -1,28 +1,28 @@
 {
   "format": "AIOStreams native NDJSON v1",
   "scope": "all",
-  "header_updated": 1796089703,
-  "entries": 198919,
+  "header_updated": 1796091896,
+  "entries": 199264,
   "key_types": {
-    "nh1": 8546,
-    "wd1": 190373
+    "nh1": 8734,
+    "wd1": 190530
   },
   "verdicts": {
-    "dead": 198919
+    "dead": 199264
   },
   "files": {
     "blocklist-all.ndjson": {
-      "bytes": 32243771,
-      "sha256": "51dbe0ca05fe99e913a82e9116e7e64cba9558d728a908d34392be0b367ab7ff"
+      "bytes": 32293154,
+      "sha256": "93ff2f7831dcc0e99fa30ab4e02ba3fccb5577b674d5f1db4b5ff1acf2911061"
     },
     "blocklist-all.ndjson.gz": {
-      "bytes": 5423498,
-      "sha256": "715889ecbc27f2cc7ffdadb09e1fdc0132d251e7ff34df3dd73c02dd75ae8f80"
+      "bytes": 5434801,
+      "sha256": "0afeed9d60ce5774d4fcdde7ee7bf4fcb04b601ec1f36293139379ebac0d1bf4"
     }
   },
   "aggregation": {
     "mode": "baseline-plus-mirror",
-    "source_count": 44,
+    "source_count": 45,
     "sources": [
       "https://raw.githubusercontent.com/Crypt1c1337/nzbdwarden/main/warden/warden.ndjson.gz",
       "https://raw.githubusercontent.com/GodlyXFerrris/ndjson-snapshots/main/warden/warden.ndjson.gz",
@@ -67,7 +67,8 @@
       "https://gist.githubusercontent.com/phare100/e258604dff17db41a18ea5fb4fcff957/raw/blocklist-local.ndjson",
       "https://gist.githubusercontent.com/xenasdaddy1-pixel/d5e2fe7d9abc085f9c8d8f8c9ab326d6/raw/blocklist-local.ndjson",
       "https://gist.githubusercontent.com/Master-N7/260e1d04427b36ec15af0e4af0030a79/raw/blocklist-local.ndjson",
-      "https://gist.githubusercontent.com/danielsdian/08dc22610494d3271b4e6e1b8934c39b/raw/blocklist-local.ndjson"
+      "https://gist.githubusercontent.com/danielsdian/08dc22610494d3271b4e6e1b8934c39b/raw/blocklist-local.ndjson",
+      "https://gist.githubusercontent.com/0-nj/435d5339521b4b2c58a52aa65e1613aa/raw/blocklist-local.ndjson"
     ],
     "baseline": {
       "file": "baseline/original.ndjson.gz",
