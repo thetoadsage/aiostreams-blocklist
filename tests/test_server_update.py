@@ -37,6 +37,7 @@ class ServerRunnerTests(unittest.TestCase):
             "    def test_gate(self): self.assertFalse(os.environ.get('RUNNER_TEST_TEST_FAIL'))\n")
         (seed / 'scripts' / 'aggregate.py').write_text(
             "import os, pathlib, subprocess, sys, time\n"
+            "assert pathlib.Path(os.environ['AIOSTREAMS_SOURCE_CACHE']) == pathlib.Path.cwd().parents[1] / 'source-cache'\n"
             "if os.environ.get('RUNNER_TEST_FAIL'): sys.exit(2)\n"
             "if os.environ.get('RUNNER_TEST_WAIT'):\n"
             "    pathlib.Path(os.environ['RUNNER_TEST_WAIT']).touch()\n"

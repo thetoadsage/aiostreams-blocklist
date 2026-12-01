@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge a native AIOStreams export with the permanent original baseline."""
+"""Add a native AIOStreams export to the permanent blocklist."""
 import argparse
 import collections
 import gzip
@@ -81,17 +81,18 @@ def main():
     parser.add_argument('export', type=Path, help='Fresh native NDJSON export (scope All)')
     args = parser.parse_args()
     # Keep prepare() a format validator for the scheduled aggregation path.
-    # The manual publishing path must also preserve the original baseline.
     import aggregate
     baseline = aggregate.load_baseline(ROOT)
+    previous = aggregate.load_published(ROOT)
     validated, _ = prepare(args.export)
     records = aggregate.with_baseline(baseline, aggregate.parse(validated['blocklist-all.ndjson']))
+    records = aggregate.with_baseline(previous, records)
     with tempfile.TemporaryDirectory() as directory:
         export = Path(directory) / 'merged.ndjson'
         export.write_bytes(aggregate.serialize(records))
         files, manifest = prepare(export)
     manifest['aggregation'] = {
-        'mode': 'baseline-plus-export',
+        'mode': 'cumulative-export',
         'baseline': {'file': aggregate.BASELINE_FILE, 'entries': len(baseline),
                      'sha256': aggregate.BASELINE_SHA256},
     }

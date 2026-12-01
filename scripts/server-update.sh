@@ -49,7 +49,7 @@ cd "$checkout_dir"
 stage="tests"
 python3 -m unittest discover -s tests -v
 stage="aggregate"
-python3 scripts/aggregate.py
+AIOSTREAMS_SOURCE_CACHE="$app_dir/source-cache" python3 scripts/aggregate.py
 stage="charts"
 commit_timestamp="$(date +%s)"
 python3 scripts/growth.py --pending-timestamp "$commit_timestamp"

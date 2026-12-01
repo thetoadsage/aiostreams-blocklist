@@ -88,7 +88,7 @@ Click **Push now** (1). When Status shows **Pushed 1/1 file**, copy the list URL
 ## Updates
 
 - Checks [community sources](sources.json) every six hours using a server timer. Source changes are picked up on the next run.
-- Always keeps the original entries. Later additions follow the current sources.
+- Keeps every published block, including blocks from sources that later shrink or are removed.
 - Keeps the last working list if an update fails.
 
 [Recent updates](https://github.com/thetoadsage/aiostreams-blocklist/commits/main/) · [Current entry count](manifest.json)

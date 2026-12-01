@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Preserve the original baseline and combine it with current public sources."""
+"""Add current public sources to the permanent blocklist."""
+from collections import Counter
 import concurrent.futures
+from datetime import datetime, timezone
 import gzip
 import hashlib
 import io
 import json
 import math
+import os
 from pathlib import Path
+import re
 import tempfile
 import time
 import urllib.request
 from urllib.parse import urlsplit
+import zlib
 
 import update
 
@@ -22,12 +27,23 @@ CAP = 1_000_000_000
 BASELINE_FILE = 'baseline/original.ndjson.gz'
 BASELINE_SHA256 = '5816235d98fd2e8735c5d08acc19932b2bf388e35a63032d52a322857c9b95f9'
 SCREENER_SNAPSHOT = 'baseline/ibbylabs-screener.ndjson'
+PUBLISHED_FEED = 'blocklist-all.ndjson.gz'
+CACHE_MAX_AGE = 48 * 3600
+CACHE_FILE = re.compile(r'[0-9a-f]{64}\.ndjson\.gz')
 
 
 def load_baseline(root=None):
     data = gzip.decompress(((ROOT if root is None else root) / BASELINE_FILE).read_bytes())
     if hashlib.sha256(data).hexdigest() != BASELINE_SHA256:
         raise ValueError('Original baseline checksum mismatch; published files unchanged')
+    return parse(data)
+
+
+def load_published(root):
+    manifest = json.loads((root / 'manifest.json').read_text())
+    data = (root / PUBLISHED_FEED).read_bytes()
+    if hashlib.sha256(data).hexdigest() != manifest['files'][PUBLISHED_FEED]['sha256']:
+        raise ValueError('Previous feed checksum mismatch; published files unchanged')
     return parse(data)
 
 
@@ -153,29 +169,118 @@ def with_baseline(baseline, current):
     return records
 
 
+def write_private(path, data, modified_at=None):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(data)
+            stream.close()
+            if modified_at is not None:
+                os.utime(temporary, (modified_at, modified_at))
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def fetch_sources(urls, cache_dir=None, permanent_keys=()):
+    def timed_fetch(url):
+        rows = fetch(url)
+        return rows, time.time()
+
+    paths = {}
+    if cache_dir is not None:
+        cache_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        paths = {url: cache_dir / (hashlib.sha256(url.encode()).hexdigest() + '.ndjson.gz') for url in urls}
+        active_paths = set(paths.values())
+        for path in cache_dir.iterdir():
+            if CACHE_FILE.fullmatch(path.name) and path not in active_paths:
+                path.unlink()
+    groups = []
+    errors = []
+    report = {}
+    additions_by_source = {}
+    key_counts = Counter(permanent_keys)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        futures = [pool.submit(timed_fetch, url) for url in urls]
+        for url, future in zip(urls, futures):
+            path = paths.get(url)
+            cached = None
+            fetched_at = None
+            if path is not None:
+                try:
+                    cached = parse(path.read_bytes())
+                    fetched_at = path.stat().st_mtime
+                except FileNotFoundError:
+                    pass
+                except (OSError, ValueError, EOFError, zlib.error) as error:
+                    print(f'Warning: unreadable cache for {url}: {error}', flush=True)
+            old_keys = {row['k'] for row in cached} if cached is not None else None
+            rows = None
+            used_cache = False
+            error_text = None
+            try:
+                rows, fetched_at = future.result()
+            except Exception as error:
+                error_text = str(error)
+                if cached is not None and 0 <= time.time() - fetched_at <= CACHE_MAX_AGE:
+                    rows = cached
+                    used_cache = True
+                    print(f'Warning: using cached source {url}: {error}', flush=True)
+                else:
+                    reason = 'cache expired or timestamp invalid' if cached is not None else 'no valid cache'
+                    errors.append(f'{url}: {error} ({reason})')
+            else:
+                if path is not None:
+                    write_private(path, gzip.compress(serialize(rows), mtime=0), fetched_at)
+
+            keys = {row['k'] for row in rows} if rows is not None else None
+            added = keys - old_keys if keys is not None and old_keys is not None else None
+            removed = len(old_keys - keys) if keys is not None and old_keys is not None else None
+            sharp_drop = removed is not None and removed * 5 >= len(old_keys)
+            if sharp_drop:
+                print(f'Warning: source lost {removed:,} of {len(old_keys):,} keys: {url}', flush=True)
+            report[url] = {
+                'last_successful_fetch': datetime.fromtimestamp(fetched_at, timezone.utc).isoformat() if fetched_at is not None else None,
+                'unique_keys': len(keys) if keys is not None else None,
+                'additions': len(added) if added is not None else None,
+                'removals': removed,
+                'sharp_drop': sharp_drop,
+                'used_cache': used_cache,
+                'fetch_error': error_text,
+            }
+            if rows is not None:
+                groups.append(rows)
+                key_counts.update(keys)
+                additions_by_source[url] = added
+    if cache_dir is not None:
+        for url, entry in report.items():
+            added = additions_by_source.get(url)
+            entry['exclusive_additions'] = (
+                sum(key_counts[key] == 1 for key in added) if added is not None and not errors else None
+            )
+        write_private(cache_dir / 'source-report.json', (json.dumps(report, indent=2) + '\n').encode())
+    if errors:
+        raise RuntimeError('Published files unchanged; failed sources:\n' + '\n'.join(errors))
+    return groups
+
+
 def main():
     baseline = load_baseline()
     urls = json.loads((ROOT / 'sources.json').read_text())
     validate_sources(urls)
-    groups = []
-    errors = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        futures = [pool.submit(fetch, url) for url in urls]
-        for url, future in zip(urls, futures):
-            try:
-                groups.append(future.result())
-            except Exception as error:
-                errors.append(f'{url}: {error}')
-    if errors:
-        raise RuntimeError('Published files unchanged; failed sources:\n' + '\n'.join(errors))
+    previous = load_published(ROOT)
     snapshot = parse((ROOT / SCREENER_SNAPSHOT).read_bytes())
+    cache = os.environ.get('AIOSTREAMS_SOURCE_CACHE')
+    permanent_keys = {row['k'] for group in (baseline, previous, snapshot) for row in group} if cache else ()
+    groups = fetch_sources(urls, Path(cache) if cache else None, permanent_keys)
     records = with_baseline(with_baseline(baseline, merge(groups)), snapshot)
+    records = with_baseline(previous, records)
     with tempfile.TemporaryDirectory() as directory:
         export = Path(directory) / 'aggregate.ndjson'
         export.write_bytes(serialize(records))
         files, manifest = update.prepare(export)
     manifest['aggregation'] = {
-        'mode': 'baseline-plus-mirror', 'source_count': len(urls), 'sources': urls,
+        'mode': 'cumulative-sources', 'source_count': len(urls), 'sources': urls,
         'baseline': {'file': BASELINE_FILE, 'entries': len(baseline), 'sha256': BASELINE_SHA256},
         'manual_snapshot': {'file': SCREENER_SNAPSHOT, 'entries': len(snapshot)},
     }
