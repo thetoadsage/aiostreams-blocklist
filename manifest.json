@@ -1,28 +1,28 @@
 {
   "format": "AIOStreams native NDJSON v1",
   "scope": "all",
-  "header_updated": 1796234031,
-  "entries": 199488,
+  "header_updated": 1796236025,
+  "entries": 200081,
   "key_types": {
-    "nh1": 8837,
-    "wd1": 190651
+    "nh1": 9124,
+    "wd1": 190957
   },
   "verdicts": {
-    "dead": 199488
+    "dead": 200081
   },
   "files": {
     "blocklist-all.ndjson": {
-      "bytes": 32324533,
-      "sha256": "2ec7a2f3a8773ff61e0a29f0494dfddc4e66ca95f44d9f3feffe182dbf8c5736"
+      "bytes": 32459871,
+      "sha256": "5edf9976515ea5fe47b9ea2b92db48391d281915b7ae5114637297f14cda1e7c"
     },
     "blocklist-all.ndjson.gz": {
-      "bytes": 5442502,
-      "sha256": "a85f6569345a9b6c69fa32cc62eafb7a42e3721832b85e22f2d340c940d02e73"
+      "bytes": 5466036,
+      "sha256": "be9bfcc6d12853da37a1c203160ea838c7a64dd729e869a8ccb3899f514fb34b"
     }
   },
   "aggregation": {
     "mode": "cumulative-sources",
-    "source_count": 47,
+    "source_count": 49,
     "sources": [
       "https://raw.githubusercontent.com/Crypt1c1337/nzbdwarden/main/warden/warden.ndjson.gz",
       "https://raw.githubusercontent.com/GodlyXFerrris/ndjson-snapshots/main/warden/warden.ndjson.gz",
@@ -70,7 +70,9 @@
       "https://gist.githubusercontent.com/danielsdian/08dc22610494d3271b4e6e1b8934c39b/raw/blocklist-local.ndjson",
       "https://gist.githubusercontent.com/0-nj/435d5339521b4b2c58a52aa65e1613aa/raw/blocklist-local.ndjson",
       "https://gist.githubusercontent.com/AzizKamboh/efdda1714f637bb67f7fbb4ff24b6294/raw/blocklist-local.ndjson",
-      "https://gist.githubusercontent.com/playersct/79aa8afd6fd3ce6f5fa7dc1f0b529fe2/raw/blocklist-local.ndjson"
+      "https://gist.githubusercontent.com/playersct/79aa8afd6fd3ce6f5fa7dc1f0b529fe2/raw/blocklist-local.ndjson",
+      "https://gist.githubusercontent.com/SuperFoxtrot/c0a9ea38018a29c7520eaddbd359ee10/raw/blocklist-local.ndjson",
+      "https://gist.githubusercontent.com/DanaramaPyjama/4e15a84cd5ff556908e929d68dcdef6c/raw/blocklist-local.ndjson"
     ],
     "baseline": {
       "file": "baseline/original.ndjson.gz",
