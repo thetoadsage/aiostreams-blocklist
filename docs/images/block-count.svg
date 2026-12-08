@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="341" height="107" viewBox="0 0 341 107" role="img" aria-labelledby="title">
-<title id="title">202,564 unique blocks</title>
+<title id="title">202,666 unique blocks</title>
 <defs>
   <linearGradient id="tile" x2="0%" y2="100%">
     <stop offset="50%" stop-color="#24363f"/>
@@ -50,7 +50,7 @@
   <rect width="43" height="55" rx="6" fill="#0c1a20"/>
   <g class="flap" style="animation-delay:220ms">
     <rect x=".5" y=".5" width="42" height="54" rx="6" fill="url(#tile)" stroke="#31454e"/>
-    <text class="digit" x="21.5" y="41">5</text>
+    <text class="digit" x="21.5" y="41">6</text>
     <path d="M1 27.5h41" stroke="#101c22" stroke-opacity=".78"/>
     <path d="M3 26v4m37-4v4" stroke="#779099" stroke-linecap="round"/>
   </g>
@@ -68,7 +68,7 @@
   <rect width="43" height="55" rx="6" fill="#0c1a20"/>
   <g class="flap" style="animation-delay:330ms">
     <rect x=".5" y=".5" width="42" height="54" rx="6" fill="url(#tile)" stroke="#31454e"/>
-    <text class="digit" x="21.5" y="41">4</text>
+    <text class="digit" x="21.5" y="41">6</text>
     <path d="M1 27.5h41" stroke="#101c22" stroke-opacity=".78"/>
     <path d="M3 26v4m37-4v4" stroke="#779099" stroke-linecap="round"/>
   </g>
