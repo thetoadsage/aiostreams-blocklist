@@ -1,23 +1,23 @@
 {
   "format": "AIOStreams native NDJSON v1",
   "scope": "all",
-  "header_updated": 1796768447,
-  "entries": 202884,
+  "header_updated": 1796785244,
+  "entries": 202997,
   "key_types": {
-    "nh1": 10362,
-    "wd1": 192522
+    "nh1": 10395,
+    "wd1": 192602
   },
   "verdicts": {
-    "dead": 202884
+    "dead": 202997
   },
   "files": {
     "blocklist-all.ndjson": {
-      "bytes": 32972315,
-      "sha256": "a9a047117b5ced808e4565981d1d5dc5ed3bba1044f22704e069b160851d72c1"
+      "bytes": 32991656,
+      "sha256": "1afec1803247a0928b29f00c374f4ad29acf52d99decce82ba029c1031c6ef45"
     },
     "blocklist-all.ndjson.gz": {
-      "bytes": 5564204,
-      "sha256": "836b48b1bf33b26ff069b1d385b07ccee33f18ab63a434319f16280de71a4308"
+      "bytes": 5567834,
+      "sha256": "9985e48bdc45f375603d1b32f6561e61d4535530925d76940a9d224188f1ac34"
     }
   },
   "aggregation": {
