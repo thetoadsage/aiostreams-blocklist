@@ -3,6 +3,7 @@
 
 import argparse
 from datetime import datetime, timezone
+import io
 import json
 import math
 from pathlib import Path
@@ -19,9 +20,17 @@ def git(*args):
 def history(path, count, pending_timestamp):
     points = []
     commits = git('log', '--first-parent', '--reverse', '--format=%H %ct', 'HEAD', '--', path)
-    for commit in commits.splitlines():
-        revision, timestamp = commit.split()
-        value = count(json.loads(git('show', f'{revision}:{path}')))
+    revisions = [line.split() for line in commits.splitlines()]
+    requests = ''.join(f'{rev}:{path}\n' for rev, _ in revisions)
+    blobs = io.BytesIO(subprocess.check_output(['git', 'cat-file', '--batch'], cwd=ROOT,
+                                               input=requests.encode()))
+    for revision, timestamp in revisions:
+        header = blobs.readline().split()
+        if len(header) != 3 or header[1] != b'blob':
+            raise ValueError(f'Missing {path} at {revision}')
+        value = count(json.loads(blobs.read(int(header[2]))))
+        if blobs.read(1) != b'\n':
+            raise ValueError('Truncated Git batch')
         if not points or value != points[-1][1]:
             points.append((int(timestamp), value))
     if path == 'sources.json':

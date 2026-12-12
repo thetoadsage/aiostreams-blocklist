@@ -67,8 +67,25 @@ def check(app_dir, max_age_hours=8, now=None):
             return False, 'Success timestamp is in the future; check server clock'
         if age > max_age_hours * 3600:
             return False, f'Update overdue: last success {success_at} (limit {max_age_hours:g}h)'
+        warnings = []
+        report = app_dir / 'source-cache/source-report.json'
+        if report.exists():
+            sources = read_state(report)
+            failed = [url for url, info in sources.items() if info['fetch_error']]
+            cached = sum(info['used_cache'] for info in sources.values())
+            if failed:
+                warnings.append(f'{len(failed)} fetch failures ({cached} cached, {len(failed)-cached} skipped)')
+                for url in failed:
+                    if sources[url].get('consecutive_failures', 0) >= 12:
+                        warnings.append(f'persistent failure: {url}')
+        backup = app_dir / 'backup-verified.json'
+        if (app_dir / 'backup.py').exists():
+            if not backup.exists() or (now or datetime.datetime.now(UTC)).timestamp() - backup.stat().st_mtime > 36 * 3600:
+                warnings.append('backup verification missing or overdue')
+        if warnings:
+            return True, 'Update degraded: ' + ', '.join(warnings)
         return True, f"Update healthy: {state['outcome']}, last success {success_at}"
-    except (OSError, ValueError, TypeError) as error:
+    except (OSError, ValueError, TypeError, KeyError) as error:
         return False, f'Cannot verify update health: {error}'
 
 

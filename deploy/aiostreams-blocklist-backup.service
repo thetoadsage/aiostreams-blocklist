@@ -1,0 +1,9 @@
+[Unit]
+Description=Back up the last published AIOStreams blocklist to Google Drive
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/aiostreams-blocklist-backup.env
+ExecStart=/usr/bin/env python3 /opt/docker/apps/aiostreams-blocklist/backup.py /opt/docker/apps/aiostreams-blocklist ${AIOSTREAMS_BACKUP_DESTINATION}
+TimeoutStartSec=10min
+UMask=0077

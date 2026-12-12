@@ -121,7 +121,7 @@ class AggregationTests(unittest.TestCase):
         new = {**row(), 'k': 'nh1:' + 'b' * 40}
         contributed = {**row('fake', ['retired.example'], n=4, at=200), 'k': 'wd1:' + 'd' * 32}
 
-        def fetch(url):
+        def fetch(url, validators=None, response_meta=None):
             if url == healthy:
                 return [new]
             raise ValueError('source unavailable')

@@ -62,3 +62,36 @@ The existing subscription URL is unchanged. No inbound server access or GitHub p
 `python3 scripts/update.py /path/to/export.ndjson` validates a native export and merges it with the checksum-verified original baseline and previous feed. Missing or corrupt inputs abort the import. The next scheduled run preserves the imported keys once they are published.
 
 When updating installed files, wait for the update service to finish, back up the current runner/health script/units, install `health.py` before the runner, copy all four unit templates, run `systemd-analyze --user verify` on the units, and run `systemctl --user daemon-reload`. Enable both timers, run the updater once, and check both services and `last-run.json`. Code and source-list changes alone need no reinstall; each updater run fetches current `main`.
+
+## Google Drive backup
+
+The optional backup timer runs daily at **07:00 UTC**. It reads the last successful commit recorded by the updater and saves the compressed feed, manifest, source configuration, original baseline and manual snapshot in one archive. An existing archive for the same commit is reused and verified. After verification, the job keeps the five newest blocklist archives by Drive modification time and moves older ones to Drive Trash. Backup failures are recorded in the backup service journal, independently of publishing.
+
+As the service user, configure a Google Drive remote in `rclone config`. Set the destination in `~/.config/aiostreams-blocklist-backup.env`. For example, with a remote named `gdrive`:
+
+```sh
+AIOSTREAMS_BACKUP_DESTINATION="gdrive:AIOStreams Blocklist Backups"
+```
+
+From the repository root, install and verify the backup before enabling its timer:
+
+```sh
+install -m 600 scripts/backup.py /opt/docker/apps/aiostreams-blocklist/backup.py
+install -m 644 deploy/aiostreams-blocklist-backup.{service,timer} ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user start aiostreams-blocklist-backup.service
+journalctl --user -u aiostreams-blocklist-backup.service -n 20 --no-pager
+systemctl --user enable --now aiostreams-blocklist-backup.timer
+```
+
+To restore, extract the archive into a scratch directory. Use its `blocklist-all.ndjson.gz` for a manual AIOStreams import. The manifest provides its checksum, and `commit.txt` identifies the corresponding repository revision.
+
+Run `python3 scripts/backup.py restore ARCHIVE.tar.gz NEW_DIRECTORY` to reconstruct and verify both feed formats. The daily job downloads the verified archive and exercises this restore before retention runs.
+
+## Source monitoring
+
+Use `python3 scripts/source.py preview HTTPS_URL` against a current checkout before adding a contributor. Invalid data aborts the preview. The private source report includes observed peak keys, last content change, overlap, exclusives and keys absent from the published feed and permanent inputs. Overlap and exclusives require all sources to be available. HTTP 304 responses refresh the validated cache age. A jump of at least 10,000 keys to at least five times the previous size requires review. After independently verifying a legitimate expansion, move that source's snapshot aside under the update lock and rerun.
+
+Health logs a degraded result for skipped or cached sources, identifies persistent failures after 12 attempts, and flags backup verification older than 36 hours. Degradation leaves publication enabled. Failed or overdue runs still fail the health unit.
+
+The private `source-history.json` retains the last 120 attempts. Compare `size` and `size-pack` (KiB) and both feed byte counts in the updater journal to track storage growth.

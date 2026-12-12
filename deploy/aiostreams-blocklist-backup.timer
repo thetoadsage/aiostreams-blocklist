@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the AIOStreams blocklist daily
+
+[Timer]
+OnCalendar=*-*-* 07:00:00 UTC
+Persistent=true
+Unit=aiostreams-blocklist-backup.service
+
+[Install]
+WantedBy=timers.target

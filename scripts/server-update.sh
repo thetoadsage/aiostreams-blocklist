@@ -75,3 +75,6 @@ else
 fi
 published_commit="$(git rev-parse HEAD)"
 stage="complete"
+# Keep size trends in the private journal, independent of publication.
+git --git-dir="$repository" count-objects -v | grep -E '^(size|size-pack):' || true
+wc -c blocklist-all.ndjson blocklist-all.ndjson.gz || true
