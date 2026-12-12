@@ -100,7 +100,7 @@ class AggregationTests(unittest.TestCase):
                     aggregate.main()
                 fetch.assert_not_called()
 
-    def test_source_failure_keeps_published_files_unchanged(self):
+    def test_all_sources_unavailable_keeps_published_files_unchanged(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'sources.json').write_text(json.dumps(['https://example.com/a', 'https://example.com/b']))
@@ -110,15 +110,48 @@ class AggregationTests(unittest.TestCase):
             names = ['blocklist-all.ndjson', 'blocklist-all.ndjson.gz', 'manifest.json', counter.PATH]
             seed_published(root, [row()])
             before = {name: (root / name).read_bytes() for name in names}
-            def fetch(url):
-                if url.endswith('/a'):
-                    return [row()]
-                raise ValueError('source unavailable')
-            with mock.patch.object(aggregate, 'ROOT', root), mock.patch.object(aggregate, 'fetch', fetch), mock.patch.object(aggregate, 'load_baseline', return_value=[row()]):
-                with self.assertRaisesRegex(RuntimeError, 'Published files unchanged'):
+            with mock.patch.object(aggregate, 'ROOT', root), mock.patch.object(aggregate, 'fetch', side_effect=ValueError('source unavailable')), mock.patch.object(aggregate, 'load_baseline', return_value=[row()]):
+                with self.assertRaisesRegex(RuntimeError, 'Published files unchanged; no usable sources'):
                     aggregate.main()
             for name in names:
                 self.assertEqual((root / name).read_bytes(), before[name])
+
+    def test_partial_outage_publishes_healthy_source_and_preserves_old_entries(self):
+        healthy, unavailable = 'https://example.com/a', 'https://example.com/b'
+        new = {**row(), 'k': 'nh1:' + 'b' * 40}
+        contributed = {**row('fake', ['retired.example'], n=4, at=200), 'k': 'wd1:' + 'd' * 32}
+
+        def fetch(url):
+            if url == healthy:
+                return [new]
+            raise ValueError('source unavailable')
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cache = root / 'cache'
+            (root / 'sources.json').write_text(json.dumps([healthy, unavailable]))
+            snapshot = root / aggregate.SCREENER_SNAPSHOT
+            snapshot.parent.mkdir()
+            snapshot.write_bytes(aggregate.serialize([row()]))
+            seed_published(root, [row(), contributed])
+
+            expired = aggregate.time.time() - aggregate.CACHE_MAX_AGE - 60
+            with mock.patch.object(aggregate.time, 'time', return_value=expired), \
+                    mock.patch.object(aggregate, 'fetch', return_value=[contributed]):
+                aggregate.fetch_sources([unavailable], cache)
+
+            with mock.patch.dict(aggregate.os.environ, {'AIOSTREAMS_SOURCE_CACHE': str(cache)}), \
+                    mock.patch.object(aggregate, 'ROOT', root), \
+                    mock.patch.object(aggregate, 'fetch', side_effect=fetch), \
+                    mock.patch.object(aggregate, 'load_baseline', return_value=[row()]):
+                aggregate.main()
+
+            live_rows = aggregate.parse((root / 'blocklist-all.ndjson.gz').read_bytes())
+            self.assertCountEqual(live_rows, [row(), contributed, new])
+            report = json.loads((cache / 'source-report.json').read_text())
+            self.assertEqual(report[unavailable]['fetch_error'], 'source unavailable')
+            self.assertFalse(report[unavailable]['used_cache'])
+            self.assertIsNone(report[unavailable]['unique_keys'])
 
     def test_source_cache_tracks_changes_falls_back_and_expires(self):
         url, other = 'https://example.com/a', 'https://example.com/b'

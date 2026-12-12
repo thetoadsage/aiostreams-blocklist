@@ -208,8 +208,10 @@ def fetch_sources(urls, cache_dir=None, permanent_keys=()):
             fetched_at = None
             if path is not None:
                 try:
-                    cached = parse(path.read_bytes())
-                    fetched_at = path.stat().st_mtime
+                    data = path.read_bytes()
+                    modified_at = path.stat().st_mtime
+                    cached = parse(data)
+                    fetched_at = modified_at
                 except FileNotFoundError:
                     pass
                 except (OSError, ValueError, EOFError, zlib.error) as error:
@@ -228,7 +230,9 @@ def fetch_sources(urls, cache_dir=None, permanent_keys=()):
                     print(f'Warning: using cached source {url}: {error}', flush=True)
                 else:
                     reason = 'cache expired or timestamp invalid' if cached is not None else 'no valid cache'
-                    errors.append(f'{url}: {error} ({reason})')
+                    failure = f'{url}: {error} ({reason})'
+                    errors.append(failure)
+                    print(f'Warning: skipping unavailable source {failure}', flush=True)
             else:
                 if path is not None:
                     write_private(path, gzip.compress(serialize(rows), mtime=0), fetched_at)
@@ -259,8 +263,8 @@ def fetch_sources(urls, cache_dir=None, permanent_keys=()):
                 sum(key_counts[key] == 1 for key in added) if added is not None and not errors else None
             )
         write_private(cache_dir / 'source-report.json', (json.dumps(report, indent=2) + '\n').encode())
-    if errors:
-        raise RuntimeError('Published files unchanged; failed sources:\n' + '\n'.join(errors))
+    if not groups:
+        raise RuntimeError('Published files unchanged; no usable sources:\n' + '\n'.join(errors))
     return groups
 
 
@@ -284,9 +288,9 @@ def main():
         'baseline': {'file': BASELINE_FILE, 'entries': len(baseline), 'sha256': BASELINE_SHA256},
         'manual_snapshot': {'file': SCREENER_SNAPSHOT, 'entries': len(snapshot)},
     }
-    # No published files are touched until every source and the result validate.
+    # Only validated source data and previously published records reach the feed.
     update.write_outputs(ROOT, files, manifest)
-    print(f'Published {len(records):,} unique keys from {len(urls)} sources')
+    print(f'Published {len(records):,} unique keys using {len(groups)} of {len(urls)} configured sources')
 
 
 if __name__ == '__main__':
