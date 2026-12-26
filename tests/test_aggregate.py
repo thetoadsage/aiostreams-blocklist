@@ -1,6 +1,9 @@
 import gzip
+import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -176,6 +179,35 @@ class AggregationTests(unittest.TestCase):
                     with self.assertRaisesRegex(RuntimeError, 'cache expired'):
                         aggregate.fetch_sources([url], cache)
 
+    def test_compression_failure_preserves_published_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            seed_published(root, [row()])
+            (root / 'sources.json').write_text('["https://example.com/a"]')
+            snapshot = root / aggregate.SCREENER_SNAPSHOT
+            snapshot.parent.mkdir(exist_ok=True)
+            snapshot.write_bytes(aggregate.serialize([row()]))
+            names = ['blocklist-all.ndjson', 'blocklist-all.ndjson.gz', 'manifest.json', counter.PATH]
+            before = {name: (root / name).read_bytes() for name in names}
+            for error in (FileNotFoundError(), subprocess.CalledProcessError(1, 'gzip'),
+                          subprocess.TimeoutExpired('gzip', 120)):
+                with self.subTest(error=error), mock.patch.object(aggregate, 'ROOT', root), \
+                        mock.patch.object(aggregate, 'load_baseline', return_value=[row()]), \
+                        mock.patch.object(aggregate, 'fetch', return_value=[row(n=8)]), \
+                        mock.patch.object(subprocess, 'check_output', side_effect=error):
+                    with self.assertRaisesRegex(RuntimeError, 'GNU gzip'):
+                        aggregate.main()
+                    self.assertEqual(before, {name: (root / name).read_bytes() for name in names})
+
+    def test_rsyncable_feed_ignores_environment(self):
+        data = aggregate.serialize([dict(row(), k=f'wd1:{i:032x}') for i in range(4096)])
+        with mock.patch.dict(os.environ, GZIP=''):
+            expected = subprocess.check_output(['gzip', '--rsyncable', '-n', '-c'], input=data)
+        with mock.patch.dict(os.environ, GZIP='-1'):
+            files, _ = update.prepare_bytes(data)
+        self.assertEqual(files['blocklist-all.ndjson.gz'], expected)
+        self.assertEqual(gzip.decompress(expected), data)
+
     def test_successful_update_validates_and_preserves_native_keys(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -199,6 +231,10 @@ class AggregationTests(unittest.TestCase):
             self.assertIn(retired, aggregate.parse(plain))
             manifest = json.loads((root / 'manifest.json').read_text())
             self.assertEqual(manifest['entries'], 4)
+            for name in ('blocklist-all.ndjson', 'blocklist-all.ndjson.gz'):
+                body = (root / name).read_bytes()
+                self.assertEqual(manifest['files'][name], {
+                    'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest()})
             self.assertEqual(manifest['aggregation']['mode'], 'cumulative-sources')
             image = ElementTree.parse(root / counter.PATH)
             self.assertEqual(image.findtext('{*}title'), '4 unique blocks')

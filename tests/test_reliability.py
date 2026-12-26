@@ -36,7 +36,7 @@ class Reliability(unittest.TestCase):
                 aggregate.prepare_candidate([{**row(), **change}], [row()])
         with self.assertRaises(ValueError):
             aggregate.prepare_candidate([{**row(), 'bk': ['a']}], [{**row(), 'bk': ['a', 'b']}])
-        with mock.patch.object(update.gzip, 'compress', return_value=gzip.compress(b'wrong')):
+        with mock.patch.object(update, 'compress_feed', return_value=gzip.compress(b'wrong')):
             with self.assertRaises(ValueError):
                 aggregate.prepare_candidate([row()])
 

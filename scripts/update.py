@@ -2,18 +2,31 @@
 """Add a native AIOStreams export to the permanent blocklist."""
 import argparse
 import collections
-import gzip
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 
 import counter
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = re.compile(r"[a-zA-Z0-9.-]+")
 KEY = re.compile(r"(?:wd1:[0-9a-f]{32}|nh1:[0-9a-f]{40}|btih:(?:[0-9a-f]{40}|[0-9a-f]{64}))")
+
+
+def compress_feed(data):
+    # Resynchronize after local edits so Git can delta-compress successive feeds.
+    # Ignore inherited gzip options that could change the published bytes.
+    env = os.environ.copy()
+    env.pop('GZIP', None)
+    try:
+        return subprocess.check_output(
+            ['gzip', '--rsyncable', '-n', '-c'], input=data, env=env, timeout=120)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError('Feed compression failed. Check GNU gzip --rsyncable on PATH.') from exc
 
 
 def prepare(source):
@@ -68,7 +81,7 @@ def prepare_bytes(data, protected=()):
         raise ValueError('Missing protected records')
     if not seen:
         raise ValueError('Refusing to publish an empty blocklist')
-    files = {'blocklist-all.ndjson': data, 'blocklist-all.ndjson.gz': gzip.compress(data, mtime=0)}
+    files = {'blocklist-all.ndjson': data, 'blocklist-all.ndjson.gz': compress_feed(data)}
     manifest = {
         'format': 'AIOStreams native NDJSON v1',
         'scope': 'all',

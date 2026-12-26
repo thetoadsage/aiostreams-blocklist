@@ -2,6 +2,8 @@
 
 The updater runs on the owner's server as the `devon` user's systemd service. GitHub hosts the feed; GitHub Actions does not run updates.
 
+Publishing, manual imports and tests require GNU `gzip` with `--rsyncable` on PATH. On macOS, put the Homebrew gzip formula's `bin` directory ahead of `/usr/bin`. The publisher uses `gzip --rsyncable -n` so Git can reuse unchanged compressed regions. A compression failure stops publication before the feed is replaced.
+
 ## Installed layout
 
 - `/opt/docker/apps/aiostreams-blocklist/run-update.sh` — installed copy of `scripts/server-update.sh`.
