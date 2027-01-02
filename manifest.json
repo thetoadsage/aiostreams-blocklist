@@ -1,28 +1,28 @@
 {
   "format": "AIOStreams native NDJSON v1",
   "scope": "all",
-  "header_updated": 1798887695,
-  "entries": 207627,
+  "header_updated": 1798900046,
+  "entries": 207696,
   "key_types": {
-    "nh1": 12297,
-    "wd1": 195330
+    "nh1": 12326,
+    "wd1": 195370
   },
   "verdicts": {
-    "dead": 207627
+    "dead": 207696
   },
   "files": {
     "blocklist-all.ndjson": {
-      "bytes": 33930985,
-      "sha256": "a8a7c2443c6fe754eea760f9a721e20becc8236e9eec8fe0d9ec015517557be3"
+      "bytes": 33955578,
+      "sha256": "c77df95f49dc861d55ea850f8a5a17233ec1ad5b8bbb1cdecdf4a3993f49695a"
     },
     "blocklist-all.ndjson.gz": {
-      "bytes": 6221991,
-      "sha256": "6055fb821f5ec807c9cef1fb5a15b5c9bc99829bde45b2d75db08fef9bf6c89b"
+      "bytes": 6225453,
+      "sha256": "de8bb52fbe1179bd01a37c767c6c71d1aa4d6e83ae1119da2494059e4e4d5ccc"
     }
   },
   "aggregation": {
     "mode": "cumulative-sources",
-    "source_count": 57,
+    "source_count": 58,
     "sources": [
       "https://raw.githubusercontent.com/Crypt1c1337/nzbdwarden/main/warden/warden.ndjson.gz",
       "https://raw.githubusercontent.com/GodlyXFerrris/ndjson-snapshots/main/warden/warden.ndjson.gz",
@@ -80,7 +80,8 @@
       "https://gist.githubusercontent.com/snubtac/55db3f7d86afa6b83654d192ca7992cf/raw/blocklist-local.ndjson",
       "https://gist.githubusercontent.com/Kanaye62r/ea082edbaf0c6f809ee3ba2fc4c607ac/raw/blocklist-local.ndjson",
       "https://gist.githubusercontent.com/pybashc/26d004c9f8dd27a86deebf524747d541/raw/blocklist-local.ndjson",
-      "https://gist.githubusercontent.com/HerzonDroid-Prime/f6a3785d891b55b8c496406732fc9b97/raw/blocklist-local.ndjson"
+      "https://gist.githubusercontent.com/HerzonDroid-Prime/f6a3785d891b55b8c496406732fc9b97/raw/blocklist-local.ndjson",
+      "https://gist.githubusercontent.com/largefatherszn/0eb2d14d67cf4d000e94d6345ab7ff66/raw/blocklist-local.ndjson"
     ],
     "baseline": {
       "file": "baseline/original.ndjson.gz",
